@@ -5,10 +5,47 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Certificate Verification — Rudra Gems & Rudraksha Testing Lab</title>
 <style>
-:root{font-family:Arial,Helvetica,sans-serif;color:#18213a;background:#f5f7fb}*{box-sizing:border-box}body{margin:0;padding:24px}.wrap{max-width:720px;margin:30px auto}.brand{font-size:20px;font-weight:800;margin-bottom:16px}.panel{background:#fff;border-radius:18px;padding:28px;box-shadow:0 8px 30px rgba(0,0,0,.08)}.status{padding:16px;border-radius:12px;font-size:25px;font-weight:800}.valid{background:#eaf4ea;color:#137333}.invalid{background:#fcebea;color:#b3261e}.warn{background:#fff7e6;color:#8a5300}.msg{margin:18px 0;font-size:16px;line-height:1.5}.card{border-top:1px solid #e5e7eb;margin-top:20px;padding-top:10px}.row{display:flex;justify-content:space-between;gap:20px;border-bottom:1px solid #eef0f4;padding:12px 0}.row b{color:#667085;flex:0 0 38%}.row span{text-align:right;word-break:break-word}.badge{display:inline-block;margin-left:8px;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:700;vertical-align:middle;background:#d1fae5;color:#065f46}.btn{display:inline-block;margin-top:18px;padding:12px 16px;border-radius:10px;background:#18213a;color:#fff;text-decoration:none;font-weight:700}.footer{margin-top:18px;color:#667085;font-size:12px}.spinner{display:inline-block;width:15px;height:15px;border:2px solid #ddd;border-top-color:#666;border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}@media(max-width:560px){body{padding:14px}.panel{padding:20px}.row{flex-direction:column;gap:4px}.row span{text-align:left}.status{font-size:21px}}
+:root{font-family:Arial,Helvetica,sans-serif;color:#18213a;background:#f5f7fb}
+*{box-sizing:border-box}
+body{margin:0;padding:14px}
+.wrap{max-width:720px;margin:10px auto}
+.brand{font-size:18px;font-weight:800;margin-bottom:10px;color:#0f2744}
+.panel{background:#fff;border-radius:16px;padding:18px 22px;box-shadow:0 8px 28px rgba(0,0,0,.08)}
+.status{padding:11px 14px;border-radius:10px;font-size:21px;font-weight:800;line-height:1.25}
+.valid{background:#eaf4ea;color:#137333}
+.invalid{background:#fcebea;color:#b3261e}
+.warn{background:#fff7e6;color:#8a5300}
+.portal{background:#eff6ff;color:#1e3a8a}
+.msg{margin:10px 0 0;font-size:14px;line-height:1.45;color:#334155}
+.card{border-top:1px solid #e5e7eb;margin-top:12px;padding-top:4px}
+.row{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #eef0f4;padding:7px 0;font-size:14px;line-height:1.35}
+.row b{color:#667085;flex:0 0 38%}
+.row span{text-align:right;word-break:break-word;font-weight:500}
+.badge{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;vertical-align:middle;background:#d1fae5;color:#065f46}
+.btn{display:inline-block;margin-top:12px;padding:10px 16px;border-radius:10px;background:#18213a;color:#fff;text-decoration:none;font-weight:700;font-size:14px;border:none;cursor:pointer}
+.btn:hover{background:#0f172a}
+.lookup-form{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.lookup-input{flex:1 1 220px;padding:11px 14px;font-size:15px;border:1.5px solid #cbd5e1;border-radius:10px;text-transform:uppercase;color:#0f172a}
+.lookup-input:focus{outline:none;border-color:#1e3a8a}
+.lookup-btn{margin-top:0;padding:11px 18px}
+.lookup-res{margin-top:14px;font-size:14px;line-height:1.45}
+.footer{margin-top:12px;color:#667085;font-size:12px}
+.spinner{display:inline-block;width:14px;height:14px;border:2px solid #ddd;border-top-color:#666;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:560px){
+  body{padding:10px}
+  .panel{padding:15px}
+  .row{flex-direction:column;gap:2px;padding:8px 0}
+  .row span{text-align:left}
+  .status{font-size:19px}
+}
 </style>
 </head>
-<body><div class="wrap"><div class="brand">Rudra Gems &amp; Rudraksha Testing Lab</div><div class="panel" id="app"><div class="status warn"><span class="spinner"></span> Checking certificate…</div></div></div>
+<body>
+<div class="wrap">
+  <div class="brand">Rudra Gems &amp; Rudraksha Testing Lab</div>
+  <div class="panel" id="app"><div class="status warn"><span class="spinner"></span> Checking certificate…</div></div>
+</div>
 <script>
 const QR_SCHEMA_V2_SUPPORTED = true;
 const PUBLIC_KEY={kty:'EC',crv:'P-256',x:'eWjdFOHm8DqG0yfn4xlisWxg4X8mSstybKR5odFRQBE',y:'4buDFqYSsT0bPZR7WfbUcgug1YsMb70vuJ9KyIRWlcg',ext:true};
@@ -33,6 +70,34 @@ function renderValid(d,pdf){
   const msg=isV2?'All 13 certificate fields match the digital signature.':'This certificate has a valid digital signature.';
   document.getElementById('app').innerHTML=`<div class="status valid">✅ VALID CERTIFICATE ${badge}</div><div class="msg">${esc(msg)}</div><div class="card">${rowHtml('Certificate No.',d.cert)}${rowHtml('Lot No.',d.lot)}${rowHtml('Issued To',d.issued)}${rowHtml('Mukh / Faces',d.mukh)}${rowHtml('Type',d.type)}${rowHtml('Size',d.size||'Not recorded')}${rowHtml('Weight',d.weight||'Not recorded')}${extra}${btn}</div><div class="footer">Secure public verification. No Google account is required.</div>`;
 }
+function renderLookupPortal(){
+  document.getElementById('app').innerHTML=
+    `<div class="status portal">Certificate Verification Portal</div>`+
+    `<div class="msg">Scan the QR code printed on your certificate to verify its digital signature, or enter the Certificate No. below to view the original PDF.</div>`+
+    `<form class="lookup-form" id="lookupForm">`+
+    `<input class="lookup-input" id="certInput" type="text" placeholder="e.g. RG-2026-0876" autocomplete="off" required>`+
+    `<button class="btn lookup-btn" type="submit">Find Certificate</button>`+
+    `</form>`+
+    `<div class="lookup-res" id="lookupRes"></div>`+
+    `<div class="footer">Secure public verification by Rudra Gems &amp; Rudraksha Testing Lab.</div>`;
+  document.getElementById('lookupForm').addEventListener('submit',async e=>{
+    e.preventDefault();
+    const cert=document.getElementById('certInput').value.trim().toUpperCase();
+    const resEl=document.getElementById('lookupRes');
+    if(!cert)return;
+    resEl.innerHTML='<span class="spinner"></span> Looking up '+esc(cert)+'…';
+    const data=await lookupRecord(cert);
+    const pdf=(data&&data.ok&&data.record&&data.record.file_url)||'';
+    if(pdf){
+      resEl.innerHTML=`<div class="status valid" style="font-size:16px">✅ Certificate Found: ${esc(cert)}</div>`+
+        `<div class="msg">For cryptographic signature verification, scan the QR code printed on the physical card.</div>`+
+        `<a class="btn" href="${esc(pdf)}" target="_blank" rel="noopener">View Original Certificate PDF</a>`;
+    }else{
+      resEl.innerHTML=`<div class="status invalid" style="font-size:16px">Certificate Not Found: ${esc(cert)}</div>`+
+        `<div class="msg">Please double-check the Certificate No. (format: RG-YYYY-XXXX) or scan the QR code printed on your card.</div>`;
+    }
+  });
+}
 async function staticLookup(cert){try{const r=await fetch('certs.json',{cache:'no-store'});if(!r.ok)return '';const m=await r.json();return (m&&m[cert])||'';}catch(e){return ''}}
 async function fetchJsonpNoCookies(cert){try{const u=new URL(APPS_SCRIPT);const cb='verifyCb_'+Date.now();u.searchParams.set('callback',cb);u.searchParams.set('cert',cert);const r=await fetch(u.toString(),{credentials:'omit',cache:'no-store'});if(!r.ok)return null;const txt=await r.text();const s=txt.indexOf('('),e=txt.lastIndexOf(')');if(s===-1||e<=s)return null;return JSON.parse(txt.slice(s+1,e));}catch(e){return null}}
 function jsonpLookupOnce(cert,timeoutMs=7000){return new Promise(resolve=>{let done=false;const cb='verifyCb_'+Date.now()+'_'+Math.random().toString(36).slice(2);const script=document.createElement('script');const finish=(res)=>{if(done)return;done=true;clearTimeout(t);try{script.remove()}catch(e){};try{delete window[cb]}catch(e){window[cb]=undefined};resolve(res||{ok:false})};const t=setTimeout(()=>finish({ok:false}),timeoutMs);window[cb]=(data)=>finish(data);script.onerror=()=>finish({ok:false});const u=new URL(APPS_SCRIPT);u.searchParams.set('callback',cb);u.searchParams.set('cert',cert);document.body.appendChild(script);script.src=u.toString()})}
@@ -56,6 +121,7 @@ async function main(){
     cm:q.get('cm')||'',
     sig:q.get('sig')||''
   };
+  if(!d.cert&&!d.sig&&!q.get('lot')&&!q.get('mukh')){renderLookupPortal();return}
   if(!d.cert||!d.sig){renderInvalid('INVALID QR','This QR code does not contain complete certificate information.');return}
   try{
     let ok=false;
