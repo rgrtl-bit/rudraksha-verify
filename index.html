@@ -5,21 +5,71 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Certificate Verification — Rudra Gems & Rudraksha Testing Lab</title>
 <style>
-:root{font-family:Arial,Helvetica,sans-serif;color:#18213a;background:#f5f7fb}*{box-sizing:border-box}body{margin:0;padding:24px}.wrap{max-width:720px;margin:30px auto}.brand{font-size:20px;font-weight:800;margin-bottom:16px}.panel{background:#fff;border-radius:18px;padding:28px;box-shadow:0 8px 30px rgba(0,0,0,.08)}.status{padding:16px;border-radius:12px;font-size:25px;font-weight:800}.valid{background:#eaf4ea;color:#137333}.invalid{background:#fcebea;color:#b3261e}.warn{background:#fff7e6;color:#8a5300}.msg{margin:18px 0;font-size:16px;line-height:1.5}.card{border-top:1px solid #e5e7eb;margin-top:20px;padding-top:10px}.row{display:flex;justify-content:space-between;gap:20px;border-bottom:1px solid #eef0f4;padding:12px 0}.row b{color:#667085}.btn{display:inline-block;margin-top:18px;padding:12px 16px;border-radius:10px;background:#18213a;color:#fff;text-decoration:none;font-weight:700}.footer{margin-top:18px;color:#667085;font-size:12px}.spinner{display:inline-block;width:15px;height:15px;border:2px solid #ddd;border-top-color:#666;border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}@media(max-width:560px){body{padding:14px}.panel{padding:20px}.row{flex-direction:column;gap:4px}.status{font-size:21px}}
+:root{font-family:Arial,Helvetica,sans-serif;color:#18213a;background:#f5f7fb}*{box-sizing:border-box}body{margin:0;padding:24px}.wrap{max-width:720px;margin:30px auto}.brand{font-size:20px;font-weight:800;margin-bottom:16px}.panel{background:#fff;border-radius:18px;padding:28px;box-shadow:0 8px 30px rgba(0,0,0,.08)}.status{padding:16px;border-radius:12px;font-size:25px;font-weight:800}.valid{background:#eaf4ea;color:#137333}.invalid{background:#fcebea;color:#b3261e}.warn{background:#fff7e6;color:#8a5300}.msg{margin:18px 0;font-size:16px;line-height:1.5}.card{border-top:1px solid #e5e7eb;margin-top:20px;padding-top:10px}.row{display:flex;justify-content:space-between;gap:20px;border-bottom:1px solid #eef0f4;padding:12px 0}.row b{color:#667085;flex:0 0 38%}.row span{text-align:right;word-break:break-word}.badge{display:inline-block;margin-left:8px;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:700;vertical-align:middle;background:#d1fae5;color:#065f46}.btn{display:inline-block;margin-top:18px;padding:12px 16px;border-radius:10px;background:#18213a;color:#fff;text-decoration:none;font-weight:700}.footer{margin-top:18px;color:#667085;font-size:12px}.spinner{display:inline-block;width:15px;height:15px;border:2px solid #ddd;border-top-color:#666;border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}@media(max-width:560px){body{padding:14px}.panel{padding:20px}.row{flex-direction:column;gap:4px}.row span{text-align:left}.status{font-size:21px}}
 </style>
 </head>
 <body><div class="wrap"><div class="brand">Rudra Gems &amp; Rudraksha Testing Lab</div><div class="panel" id="app"><div class="status warn"><span class="spinner"></span> Checking certificate…</div></div></div>
 <script>
+const QR_SCHEMA_V2_SUPPORTED = true;
 const PUBLIC_KEY={kty:'EC',crv:'P-256',x:'eWjdFOHm8DqG0yfn4xlisWxg4X8mSstybKR5odFRQBE',y:'4buDFqYSsT0bPZR7WfbUcgug1YsMb70vuJ9KyIRWlcg',ext:true};
 const APPS_SCRIPT='https://script.google.com/macros/s/AKfycbwPv4xTVoVaJvIwWWdfgi5D2Bw4o_CqLZJIpOeUM81ZdxmcpL5QBhkGNL-HC-rgQhtKMQ/exec';
 function b64uToBytes(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const bin=atob(s),out=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i);return out}
 async function verifySignature(message,sig){const key=await crypto.subtle.importKey('jwk',PUBLIC_KEY,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);const raw=b64uToBytes(sig);if(raw.length!==64)return false;return crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,raw,new TextEncoder().encode(message))}
 function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function rowHtml(label,val){if(!val)return '';return `<div class="row"><b>${esc(label)}</b><span>${esc(val)}</span></div>`}
 function renderInvalid(title,msg){document.getElementById('app').innerHTML=`<div class="status invalid">${esc(title)}</div><div class="msg">${esc(msg)}</div><div class="footer">Certificate verification by Rudra Gems &amp; Rudraksha Testing Lab</div>`}
-function renderValid(d,pdf){const btn=pdf?`<a class="btn" href="${esc(pdf)}" target="_blank" rel="noopener">View Original Certificate PDF</a>`:'';document.getElementById('app').innerHTML=`<div class="status valid">✅ VALID CERTIFICATE</div><div class="msg">This certificate has a valid digital signature.</div><div class="card"><div class="row"><b>Certificate No.</b><span>${esc(d.cert)}</span></div><div class="row"><b>Lot No.</b><span>${esc(d.lot)}</span></div><div class="row"><b>Issued To</b><span>${esc(d.issued)}</span></div><div class="row"><b>Mukh / Faces</b><span>${esc(d.mukh)}</span></div><div class="row"><b>Type</b><span>${esc(d.type)}</span></div><div class="row"><b>Size</b><span>${esc(d.size||'Not recorded')}</span></div><div class="row"><b>Weight</b><span>${esc(d.weight||'Not recorded')}</span></div>${btn}</div><div class="footer">Secure public verification. No Google account is required.</div>`}
+function renderValid(d,pdf){
+  const isV2=d.v==='2';
+  const badge=isV2?'<span class="badge">v2 • 13 fields signed</span>':'';
+  const extra=isV2?[
+    rowHtml('Specimen Description',d.sp),
+    rowHtml('Colour',d.co),
+    rowHtml('Shape / Cut',d.sh),
+    rowHtml('Refractive Index',d.ri),
+    rowHtml('Conclusion',d.cn),
+    rowHtml('Comments',d.cm)
+  ].join(''):'';
+  const btn=pdf?`<a class="btn" href="${esc(pdf)}" target="_blank" rel="noopener">View Original Certificate PDF</a>`:'';
+  const msg=isV2?'All 13 certificate fields match the digital signature.':'This certificate has a valid digital signature.';
+  document.getElementById('app').innerHTML=`<div class="status valid">✅ VALID CERTIFICATE ${badge}</div><div class="msg">${esc(msg)}</div><div class="card">${rowHtml('Certificate No.',d.cert)}${rowHtml('Lot No.',d.lot)}${rowHtml('Issued To',d.issued)}${rowHtml('Mukh / Faces',d.mukh)}${rowHtml('Type',d.type)}${rowHtml('Size',d.size||'Not recorded')}${rowHtml('Weight',d.weight||'Not recorded')}${extra}${btn}</div><div class="footer">Secure public verification. No Google account is required.</div>`;
+}
 async function staticLookup(cert){try{const r=await fetch('certs.json',{cache:'no-store'});if(!r.ok)return '';const m=await r.json();return (m&&m[cert])||'';}catch(e){return ''}}
 async function fetchJsonpNoCookies(cert){try{const u=new URL(APPS_SCRIPT);const cb='verifyCb_'+Date.now();u.searchParams.set('callback',cb);u.searchParams.set('cert',cert);const r=await fetch(u.toString(),{credentials:'omit',cache:'no-store'});if(!r.ok)return null;const txt=await r.text();const s=txt.indexOf('('),e=txt.lastIndexOf(')');if(s===-1||e<=s)return null;return JSON.parse(txt.slice(s+1,e));}catch(e){return null}}
 function jsonpLookupOnce(cert,timeoutMs=7000){return new Promise(resolve=>{let done=false;const cb='verifyCb_'+Date.now()+'_'+Math.random().toString(36).slice(2);const script=document.createElement('script');const finish=(res)=>{if(done)return;done=true;clearTimeout(t);try{script.remove()}catch(e){};try{delete window[cb]}catch(e){window[cb]=undefined};resolve(res||{ok:false})};const t=setTimeout(()=>finish({ok:false}),timeoutMs);window[cb]=(data)=>finish(data);script.onerror=()=>finish({ok:false});const u=new URL(APPS_SCRIPT);u.searchParams.set('callback',cb);u.searchParams.set('cert',cert);document.body.appendChild(script);script.src=u.toString()})}
 async function lookupRecord(cert){const staticPdf=await staticLookup(cert);if(staticPdf)return {ok:true,record:{file_url:staticPdf}};let data=await fetchJsonpNoCookies(cert);if(data&&data.ok&&data.record&&data.record.file_url)return data;for(let i=0;i<2;i++){data=await jsonpLookupOnce(cert,8000);if(data&&data.ok&&data.record&&data.record.file_url)return data;}return data||{ok:false}}
-async function main(){const q=new URLSearchParams(location.search);const d={cert:q.get('cert')||'',lot:q.get('lot')||'',issued:q.get('issued')||'',mukh:q.get('mukh')||'',type:q.get('type')||'',size:q.get('size')||'',weight:q.get('weight')||'',sig:q.get('sig')||''};if(!d.cert||!d.sig){renderInvalid('INVALID QR','This QR code does not contain complete certificate information.');return}try{let ok=false;if(d.size||d.weight){ok=await verifySignature([d.cert,d.lot,d.issued,d.mukh,d.type,d.size,d.weight].join('|'),d.sig)}if(!ok&&!d.size&&!d.weight){ok=await verifySignature([d.cert,d.lot,d.issued,d.mukh,d.type].join('|'),d.sig)}if(!ok){renderInvalid('INVALID / MODIFIED CERTIFICATE','The digital signature does not match this certificate information.');return}const data=await lookupRecord(d.cert);if(data.ok&&data.record){if(!d.size)d.size=data.record.size||'';if(!d.weight)d.weight=data.record.weight||'';renderValid(d,data.record.file_url||'')}else renderValid(d,'')}catch(e){console.error(e);renderInvalid('VERIFICATION UNAVAILABLE','The certificate could not be verified in this browser. Please try a current Chrome, Edge, Safari, or Firefox browser.')}}main();
+async function main(){
+  const q=new URLSearchParams(location.search);
+  const d={
+    v:q.get('v')||'',
+    cert:q.get('cert')||'',
+    lot:q.get('lot')||'',
+    issued:q.get('issued')||'',
+    mukh:q.get('mukh')||'',
+    type:q.get('type')||'',
+    size:q.get('size')||'',
+    weight:q.get('weight')||'',
+    sp:q.get('sp')||'',
+    co:q.get('co')||'',
+    sh:q.get('sh')||'',
+    ri:q.get('ri')||'',
+    cn:q.get('cn')||'',
+    cm:q.get('cm')||'',
+    sig:q.get('sig')||''
+  };
+  if(!d.cert||!d.sig){renderInvalid('INVALID QR','This QR code does not contain complete certificate information.');return}
+  try{
+    let ok=false;
+    if(d.v==='2'){
+      const msgV2=['v2',d.cert,d.lot,d.issued,d.mukh,d.type,d.size,d.weight,d.sp,d.co,d.sh,d.ri,d.cn,d.cm].join('|');
+      ok=await verifySignature(msgV2,d.sig);
+    }else{
+      if(d.size||d.weight){ok=await verifySignature([d.cert,d.lot,d.issued,d.mukh,d.type,d.size,d.weight].join('|'),d.sig)}
+      if(!ok&&!d.size&&!d.weight){ok=await verifySignature([d.cert,d.lot,d.issued,d.mukh,d.type].join('|'),d.sig)}
+    }
+    if(!ok){renderInvalid('INVALID / MODIFIED CERTIFICATE','The digital signature does not match this certificate information.');return}
+    const data=await lookupRecord(d.cert);
+    if(data.ok&&data.record){if(!d.size)d.size=data.record.size||'';if(!d.weight)d.weight=data.record.weight||'';renderValid(d,data.record.file_url||'')}else renderValid(d,'')
+  }catch(e){console.error(e);renderInvalid('VERIFICATION UNAVAILABLE','The certificate could not be verified in this browser. Please try a current Chrome, Edge, Safari, or Firefox browser.')}
+}
+main();
 </script></body></html>
